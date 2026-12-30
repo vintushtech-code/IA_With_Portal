@@ -1,0 +1,25 @@
+databases:
+  - name: kosh-fiduciary-db
+    plan: free
+    databaseName: kosh_fiduciary
+    user: kosh_user
+
+services:
+  - type: web
+    name: kosh-fiduciary
+    runtime: python
+    plan: free
+    rootDir: kosh_fiduciary
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn config.wsgi:application"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: kosh-fiduciary-db
+          property: connectionString

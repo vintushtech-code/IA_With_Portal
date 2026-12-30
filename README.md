@@ -54,6 +54,17 @@ python manage.py runserver
 
 ---
 
+## One-Click Render Deployment (Full Dynamic Django + PostgreSQL)
+
+`render.yaml` and `kosh_fiduciary/build.sh` configure the full dynamic Django app, WhiteNoise static serving, Gunicorn WSGI server, and a free PostgreSQL database:
+
+1. In Render, click **New + → Blueprint** (or **New Web Service**) and connect `vintushtech-code/IA_With_Portal`.
+2. Render automatically reads `render.yaml`, builds via `./build.sh` (`collectstatic`, `migrate`, `seed_mvp_data`), and starts `gunicorn config.wsgi:application`.
+
+*(If configuring manually without Blueprint: Root Directory = `kosh_fiduciary`, Build Command = `./build.sh`, Start Command = `gunicorn config.wsgi:application`.)*
+
+---
+
 ## One-Line Netlify Deployment
 
 `netlify.toml` and `kosh_fiduciary/build_netlify.py` export all public pages, all 18 client-side calculators, SEBI compliance pages, and a seeded demo Client Portal preview to `netlify_dist/`:
