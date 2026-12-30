@@ -1,0 +1,235 @@
+{% extends 'base/public_base.html' %}
+{% load static %}
+
+{% block title %}{{ FIRM.short_name }} — Fee-Only SEBI-Registered Investment Adviser{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:48px;">
+  <div class="container editorial-split">
+    <div>
+      <div class="eyebrow">SEBI Reg. {{ FIRM.sebi_reg_no }} &bull; Zero Commission Fiduciary</div>
+      <h1 class="display-title">Independent wealth architecture, billed transparently—never hidden in your NAV.</h1>
+      <p class="lead" style="margin-top:18px;">
+        {{ FIRM.short_name }} advises Indian families, senior executives, founders, and NRIs exclusively on a conflict-free, fee-only basis. We recommend Direct-Plan mutual funds, sovereign debt, and index cores—eliminating 1.0%–1.5% annual distributor trail commissions.
+      </p>
+      <blockquote class="editorial-quote">
+        &ldquo;In Indian wealth management, the most expensive line item is rarely the fee you see on an invoice—it is the 1.15% trail commission compounding silently against you every year.&rdquo;
+      </blockquote>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:24px;">
+        <a href="{% url 'consultations:book' %}" class="btn btn-primary btn-sm" style="min-height:44px; padding:0 16px;">Book Discovery Call</a>
+        <a href="{% url 'calculators:detail' 'regular-vs-direct' %}" class="btn btn-outline btn-sm" style="min-height:44px; padding:0 16px;">Commission Audit</a>
+        <a href="{% url 'accounts:demo_login' %}" class="btn btn-copper btn-sm" style="min-height:44px; padding:0 16px;">Demo Client Portal</a>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:32px; padding-top:24px; border-top:1px solid var(--border-hairline);">
+        <div>
+          <div class="mono" style="font-size:22px; font-weight:600; color:var(--accent-forest);">0%</div>
+          <div style="font-size:12px; color:var(--ink-muted);">Product Commissions or Kickbacks</div>
+        </div>
+        <div>
+          <div class="mono" style="font-size:22px; font-weight:600; color:var(--accent-forest);">&#8377;1,51,000</div>
+          <div style="font-size:12px; color:var(--ink-muted);">SEBI Fixed-Fee Statutory Cap / Yr</div>
+        </div>
+        <div>
+          <div class="mono" style="font-size:22px; font-weight:600; color:var(--accent-forest);">21 Days</div>
+          <div style="font-size:12px; color:var(--ink-muted);">Max SEBI Grievance SLA</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="photo-frame">
+      <img src="{% static 'img/hero_mumbai_bkc.jpg' %}" alt="Bandra-Kurla Complex financial district in Mumbai at morning light">
+      <div class="photo-caption">Bandra-Kurla Complex, Mumbai &mdash; Registered Office of {{ FIRM.short_name }}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-bordered" style="background:var(--bg-paper);">
+  <div class="container">
+    <div class="eyebrow">Fiduciary Alignment</div>
+    <h2 class="section-title">Fee-Only SEBI IA vs. Commission-Driven Distribution</h2>
+    <p class="lead" style="margin-bottom:28px;">Under SEBI (Investment Advisers) Regulations, an IA cannot earn commissions from product manufacturers. Your capital stays in your own demat/folio—we never hold custody of client funds.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>{{ FIRM.short_name }} (SEBI IA)</th>
+            <th>Bank Wealth / MFD (Commission Model)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Legal Duty</strong></td>
+            <td><span class="badge badge-pos">Fiduciary Standard</span> Client interest legally first</td>
+            <td><span class="badge badge-warn">Suitability / Distribution</span> Product sales incentives</td>
+          </tr>
+          <tr>
+            <td><strong>Mutual Fund Share Class</strong></td>
+            <td>100% <strong>Direct Plans</strong> (0% trail commission)</td>
+            <td>Regular Plans (0.85%–1.45% annual trail deducted from NAV)</td>
+          </tr>
+          <tr>
+            <td><strong>Fee Structure</strong></td>
+            <td class="mono">Transparent Fixed Fee (&le; &#8377;1.51L/yr) or AUA (&le; 2.5%)</td>
+            <td>Hidden inside expense ratios, ULIP charges, PMS spreads</td>
+          </tr>
+          <tr>
+            <td><strong>Audit Trail &amp; Risk Profiling</strong></td>
+            <td>Mandatory written IPS, Risk Profile &amp; rationale log</td>
+            <td>Rarely documented as binding Investment Policy Statement</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section section-bordered">
+  <div class="container">
+    <div class="eyebrow">Onboarding Process</div>
+    <h2 class="section-title">What Happens in Your First 30 Days</h2>
+    <div class="timeline-grid" style="margin-top:24px;">
+      <div class="timeline-step">
+        <div class="mono" style="font-size:12px; color:var(--accent-copper); margin-bottom:8px;">01 / DAYS 1–3</div>
+        <h3 style="font-size:17px;">Discovery &amp; CAS Audit</h3>
+        <p style="font-size:14px; color:var(--ink-secondary); margin:0;">We review your CAMS/KFintech CAS, RSUs, insurance policies, and identify regular-plan commission drag.</p>
+      </div>
+      <div class="timeline-step">
+        <div class="mono" style="font-size:12px; color:var(--accent-copper); margin-bottom:8px;">02 / DAYS 4–10</div>
+        <h3 style="font-size:17px;">Risk Profile &amp; MITC</h3>
+        <p style="font-size:14px; color:var(--ink-secondary); margin:0;">Complete CKYC verification, SEBI-mandated Risk Profiling, and sign the transparent Advisory Agreement &amp; MITC.</p>
+      </div>
+      <div class="timeline-step">
+        <div class="mono" style="font-size:12px; color:var(--accent-copper); margin-bottom:8px;">03 / DAYS 11–20</div>
+        <h3 style="font-size:17px;">Written IPS &amp; Plan</h3>
+        <p style="font-size:14px; color:var(--ink-secondary); margin:0;">Receive your Investment Policy Statement, 5–7 fund Direct core, and tax-harvested transition schedule.</p>
+      </div>
+      <div class="timeline-step">
+        <div class="mono" style="font-size:12px; color:var(--accent-copper); margin-bottom:8px;">04 / ONGOING</div>
+        <h3 style="font-size:17px;">Quarterly Reviews</h3>
+        <p style="font-size:14px; color:var(--ink-secondary); margin:0;">Rolling fund health diagnostics, LTCG harvesting every March, and direct Principal Officer portal access.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-bordered" style="background:var(--bg-paper);">
+  <div class="container editorial-split">
+    <div>
+      <div class="eyebrow">Live Diagnostic Preview</div>
+      <h2 class="section-title">How much is a 1.15% Regular Plan commission costing your family?</h2>
+      <p style="color:var(--ink-secondary); margin-bottom:20px;">Adjust your monthly SIP and horizon to see the compounding drag of distributor trail commissions versus Direct Plans.</p>
+      <div class="card" style="background:var(--bg-ivory);">
+        <div style="margin-bottom:16px;">
+          <label for="miniSip">Monthly SIP (&#8377;): <span id="miniSipVal" class="mono">50,000</span></label>
+          <input type="range" id="miniSip" min="10000" max="300000" step="5000" value="50000" oninput="calcMiniLeakage()">
+        </div>
+        <div style="margin-bottom:16px;">
+          <label for="miniYears">Investment Horizon (Years): <span id="miniYearsVal" class="mono">20</span></label>
+          <input type="range" id="miniYears" min="5" max="30" step="1" value="20" oninput="calcMiniLeakage()">
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; padding-top:14px; border-top:1px solid var(--border-hairline);">
+          <div>
+            <div style="font-size:12px; color:var(--ink-muted);">Direct Plan Corpus (12.0%)</div>
+            <div id="miniDirect" class="mono" style="font-size:20px; font-weight:600; color:var(--accent-forest);">&#8377;4.99 Cr</div>
+          </div>
+          <div>
+            <div style="font-size:12px; color:var(--ink-muted);">Commission Lost (1.15% drag)</div>
+            <div id="miniLoss" class="mono" style="font-size:20px; font-weight:600; color:var(--status-neg);">&#8377;68.4 L</div>
+          </div>
+        </div>
+        <div style="margin-top:18px;">
+          <a href="{% url 'calculators:hub' %}" class="btn btn-outline btn-sm">Open All 18 Financial Calculators &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="eyebrow">Who We Advise</div>
+      <div class="grid-2" style="gap:16px; margin-bottom:16px;">
+        <div class="photo-frame">
+          <img src="{% static 'img/segment_founders.jpg' %}" alt="Indian founders reviewing strategic notes" loading="lazy">
+          <div class="photo-caption">Founders, CXOs &amp; ESOP Liquidity</div>
+        </div>
+        <div class="photo-frame">
+          <img src="{% static 'img/family_legacy.jpg' %}" alt="Multi-generational Indian family conversation" loading="lazy">
+          <div class="photo-caption">Family Offices, NRIs &amp; Retirees</div>
+        </div>
+      </div>
+      <div class="grid-2" style="gap:12px;">
+        <div class="card" style="padding:18px;"><h3 style="font-size:16px; margin-bottom:6px;">Salaried Tech &amp; CXOs</h3><p style="font-size:13px; color:var(--ink-secondary); margin:0;">RSU concentration management &amp; Direct MF core.</p></div>
+        <div class="card" style="padding:18px;"><h3 style="font-size:16px; margin-bottom:6px;">Returning NRIs</h3><p style="font-size:13px; color:var(--ink-secondary); margin:0;">RNOR tax window &amp; FEMA-compliant repatriation.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-bordered">
+  <div class="container">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; margin-bottom:28px;">
+      <div>
+        <div class="eyebrow">Documented Outcomes</div>
+        <h2 class="section-title" style="margin:0;">Recent Client Portfolio Transformations</h2>
+      </div>
+      <a href="{% url 'core:case_studies' %}" class="btn btn-outline btn-sm">View All Case Studies</a>
+    </div>
+    <div class="grid-3">
+      {% for cs in case_studies %}
+      <article class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="mono" style="font-size:11px; color:var(--accent-copper); margin-bottom:8px;">{{ cs.client_persona }}</div>
+          <h3 style="font-size:18px;">{{ cs.title }}</h3>
+          <p style="font-size:14px; color:var(--ink-secondary);">{{ cs.fiduciary_intervention }}</p>
+        </div>
+        <div style="padding-top:14px; border-top:1px solid var(--border-hairline); font-size:12px;" class="mono">
+          {{ cs.outcome_metrics }}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-bordered" style="background:var(--bg-paper);">
+  <div class="container" style="max-width:860px;">
+    <div class="eyebrow">Clarity Before Commitment</div>
+    <h2 class="section-title">Questions Clients Frequently Ask</h2>
+    <details class="faq-item" open>
+      <summary>Do I transfer my money to Kosh Fiduciary's bank account?</summary>
+      <p style="font-size:14px; color:var(--ink-secondary); margin:10px 0 0;">Never. Under SEBI IA regulations, we do not take custody of client funds. Your investments stay in your own demat account, MFCentral, or AMC folios in your sole/joint name.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How is the ₹1,51,000 SEBI fee cap applied?</summary>
+      <p style="font-size:14px; color:var(--ink-secondary); margin:10px 0 0;">Under Fixed-Fee mode, total advisory fees per family cannot exceed ₹1,51,000 per annum (our standard comprehensive retainer is ₹45,000 + GST/yr). Under AUA mode, fees are capped at 2.5% p.a. (our HNI rate is 0.65% p.a.).</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can NRIs in the US, Singapore, UAE, or UK engage a SEBI IA?</summary>
+      <p style="font-size:14px; color:var(--ink-secondary); margin:10px 0 0;">Yes. We advise NRIs across the Middle East, Singapore, Europe, and North America on India-domiciled assets, NRE/NRO structuring, and RNOR return-to-India transitions.</p>
+    </details>
+  </div>
+</section>
+
+<script>
+function fmtINR(n) {
+  if (n >= 10000000) return '₹' + (n / 10000000).toFixed(2) + ' Cr';
+  if (n >= 100000) return '₹' + (n / 100000).toFixed(1) + ' L';
+  return '₹' + Math.round(n).toLocaleString('en-IN');
+}
+function sipFV(p, rAnnual, yrs) {
+  const r = rAnnual / 12 / 100;
+  const n = yrs * 12;
+  return p * ((Math.pow(1 + r, n) - 1) / r) * (1 + r);
+}
+function calcMiniLeakage() {
+  const p = parseFloat(document.getElementById('miniSip').value);
+  const yrs = parseInt(document.getElementById('miniYears').value);
+  document.getElementById('miniSipVal').textContent = p.toLocaleString('en-IN');
+  document.getElementById('miniYearsVal').textContent = yrs;
+  const direct = sipFV(p, 12.0, yrs);
+  const regular = sipFV(p, 10.85, yrs);
+  document.getElementById('miniDirect').textContent = fmtINR(direct);
+  document.getElementById('miniLoss').textContent = fmtINR(direct - regular);
+}
+calcMiniLeakage();
+</script>
+{% endblock %}

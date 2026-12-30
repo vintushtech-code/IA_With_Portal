@@ -1,0 +1,27 @@
+{% extends 'base/public_base.html' %}
+
+{% block title %}Client Portal Login — {{ FIRM.short_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:480px;">
+    <div class="card">
+      <div class="eyebrow">Authenticated Client Portal</div>
+      <h1 style="font-size:26px;">Sign in to Your Wealth Desk</h1>
+      <p style="font-size:14px; color:var(--ink-secondary); margin-bottom:20px;">Access family portfolio diagnostics, SEBI Risk Profile &amp; IPS, advisory audit logs, and your encrypted document vault.</p>
+      <form method="post">
+        {% csrf_token %}
+        <div style="margin-bottom:14px;"><label>Username / Client ID</label><input type="text" name="username" required placeholder="e.g. arjun.mehta"></div>
+        <div style="margin-bottom:18px;"><label>Password</label><input type="password" name="password" required></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+      </form>
+      <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border-hairline);">
+        <a href="{% url 'accounts:demo_login' %}" class="btn btn-copper" style="width:100%;">One-Click Demo Client Login (Arjun Mehta)</a>
+        <p style="font-size:12px; color:var(--ink-muted); text-align:center; margin-top:12px;">
+          New client? <a href="{% url 'accounts:register' %}" style="color:var(--accent-forest); font-weight:600; text-decoration:underline;">Create Client Account</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

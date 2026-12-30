@@ -1,0 +1,31 @@
+{% extends 'base/public_base.html' %}
+
+{% block title %}Investor Charter — {{ FIRM.short_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:920px;">
+    <div class="eyebrow">SEBI Annexure A</div>
+    <h1 class="page-title">Investor Charter in Respect of Investment Advisers (IAs)</h1>
+
+    <div class="card" style="margin-top:24px;">
+      <h3>A. Vision and Mission Statements for Investors</h3>
+      <p><strong>Vision:</strong> Invest with knowledge &amp; safety. <strong>Mission:</strong> Every investor should be able to invest in right investment products based on their needs, manage and monitor them to meet their goals, access reports and enjoy financial wellness.</p>
+
+      <h3>B. Details of Business Transacted by the Investment Adviser</h3>
+      <ul>
+        <li>To enter into an agreement with the client providing all details including fee details, aspect of conflict of interest disclosure, and maintaining confidentiality of information.</li>
+        <li>To do a proper and unbiased risk-profiling and suitability assessment of the client.</li>
+        <li>To obtain registration with Know Your Client Registration Agency (KRA) and Central Know Your Customer Registry (CKYC).</li>
+        <li>To conduct audit annually and publish monthly complaint status on the website by the 7th of each month.</li>
+      </ul>
+
+      <h3>C. Expectations from Investors (Responsibilities)</h3>
+      <ul>
+        <li><strong>Do's:</strong> Always deal with SEBI-registered IAs; check registration on SEBI portal; pay advisory fees only via banking channels; ask for Risk Profile and written IPS; never share demat/netbanking passwords.</li>
+        <li><strong>Don'ts:</strong> Never fall for guaranteed/assured return promises; never transfer investment capital to an IA's personal or corporate bank account.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

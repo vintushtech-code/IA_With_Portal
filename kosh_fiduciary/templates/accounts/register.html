@@ -1,0 +1,26 @@
+{% extends 'base/public_base.html' %}
+
+{% block title %}Client Onboarding — {{ FIRM.short_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:520px;">
+    <div class="card">
+      <div class="eyebrow">Client Onboarding</div>
+      <h1 style="font-size:26px;">Create Your Client Portal Account</h1>
+      <form method="post">
+        {% csrf_token %}
+        <div class="grid-2" style="gap:12px; margin-bottom:14px;">
+          <div><label>First Name</label><input type="text" name="first_name" required></div>
+          <div><label>Last Name</label><input type="text" name="last_name" required></div>
+        </div>
+        <div style="margin-bottom:14px;"><label>Username</label><input type="text" name="username" required></div>
+        <div style="margin-bottom:14px;"><label>Email</label><input type="email" name="email" required></div>
+        <div style="margin-bottom:14px;"><label>Mobile Number</label><input type="text" name="phone" required></div>
+        <div style="margin-bottom:18px;"><label>Password</label><input type="password" name="password" required></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Create Account &amp; Enter Portal</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

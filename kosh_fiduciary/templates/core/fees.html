@@ -1,0 +1,50 @@
+{% extends 'base/public_base.html' %}
+{% load static %}
+
+{% block title %}Fee Structure — {{ FIRM.short_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container editorial-split">
+    <div>
+      <div class="eyebrow">SEBI (Investment Advisers) Regulations</div>
+      <h1 class="page-title">Transparent, Statutory-Capped Advisory Fees</h1>
+      <p class="lead">Under SEBI regulations, an Investment Adviser may charge a family under either the Fixed-Fee Mode (capped at ₹1,51,000/year) or the AUA Mode (capped at 2.5% p.a.). We never mix both for the same client.</p>
+    </div>
+    <div class="photo-frame">
+      <img src="{% static 'img/fees_consultation.jpg' %}" alt="Printed fiduciary fee agreement and brass fountain pen on linen">
+      <div class="photo-caption">Written Fee Schedule &amp; MITC — Zero Hidden Commissions</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="grid-2" style="margin-top:40px;">
+      <div class="card" style="border-top:4px solid var(--accent-forest);">
+        <span class="badge badge-forest" style="margin-bottom:12px;">Most Popular &bull; Fixed Fee</span>
+        <h2>Flat-Fee Comprehensive Retainer</h2>
+        <div class="mono" style="font-size:28px; font-weight:600; color:var(--accent-forest); margin:12px 0;">&#8377;45,000 <span style="font-size:14px; color:var(--ink-muted);">+ 18% GST / Year</span></div>
+        <p style="font-size:14px; color:var(--ink-secondary);">Independent of your net worth or portfolio size. Ideal for salaried professionals, CXOs, and families with ₹25L–₹3Cr investable corpus.</p>
+        <ul style="font-size:14px; color:var(--ink-secondary); padding-left:18px; line-height:1.9;">
+          <li>SEBI-compliant Risk Profiling &amp; Written IPS</li>
+          <li>Full Regular-to-Direct Portfolio Transition Plan</li>
+          <li>Quarterly Portfolio Diagnostics &amp; Rebalancing</li>
+          <li>Unlimited Client Portal &amp; Family Account Access</li>
+        </ul>
+      </div>
+
+      <div class="card" style="border-top:4px solid var(--accent-copper);">
+        <span class="badge badge-warn" style="margin-bottom:12px;">HNI / Family Office &bull; AUA Mode</span>
+        <h2>Assets Under Advice (AUA) Mandate</h2>
+        <div class="mono" style="font-size:28px; font-weight:600; color:var(--accent-copper); margin:12px 0;">0.65% p.a. <span style="font-size:14px; color:var(--ink-muted);">(SEBI Cap: 2.50% p.a.)</span></div>
+        <p style="font-size:14px; color:var(--ink-secondary);">Designed for multi-generational family offices, post-exit founders, and ₹5Cr+ mandates requiring bespoke direct equity, debt, and estate coordination.</p>
+        <ul style="font-size:14px; color:var(--ink-secondary); padding-left:18px; line-height:1.9;">
+          <li>Dedicated Principal Officer &amp; Monthly Reviews</li>
+          <li>Direct Equity + Fixed-Income Yield Ladder</li>
+          <li>CA / Estate Counsel Coordination</li>
+          <li>Quarterly Tax-Loss Harvesting &amp; Capital Gains Pack</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

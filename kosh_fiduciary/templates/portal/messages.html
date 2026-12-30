@@ -1,0 +1,26 @@
+{% extends 'base/portal_base.html' %}
+
+{% block portal_heading %}Advisor Desk &mdash; Direct Thread{% endblock %}
+
+{% block portal_content %}
+<div class="card" style="max-width:860px;">
+  <div style="display:grid; gap:12px; margin-bottom:24px;">
+    {% for m in thread %}
+    <div style="padding:14px 18px; border:1px solid var(--border-hairline); background:{% if m.is_from_advisor %}var(--accent-forest-tint){% else %}var(--bg-ivory){% endif %};">
+      <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;">
+        <strong>{{ m.sender_name }}</strong>
+        <span class="mono" style="color:var(--ink-muted);">{{ m.sent_at|date:"d M Y, H:i" }}</span>
+      </div>
+      <p style="margin:0; font-size:14px;">{{ m.body }}</p>
+    </div>
+    {% endfor %}
+  </div>
+
+  <form method="post">
+    {% csrf_token %}
+    <label for="msgBody">Send Message to Principal Officer</label>
+    <textarea id="msgBody" name="body" rows="3" required placeholder="Ask about tax harvesting, goal SIPs, or schedule a review..."></textarea>
+    <button type="submit" class="btn btn-primary" style="margin-top:12px;">Send Secure Message</button>
+  </form>
+</div>
+{% endblock %}

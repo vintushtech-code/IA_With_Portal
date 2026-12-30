@@ -1,0 +1,42 @@
+{% extends 'base/public_base.html' %}
+
+{% block title %}Monthly Complaint Data (Annexure B) — {{ FIRM.short_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="eyebrow">SEBI Annexure B &bull; Updated by 7th of Every Month</div>
+    <h1 class="page-title">Data for Investor Complaints</h1>
+    <p class="lead">Transparent monthly record of complaints received directly, via SEBI SCORES 2.0, and other sources.</p>
+
+    <div class="table-wrap" style="margin-top:28px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Month</th>
+            <th>Received From</th>
+            <th>Pending at End of Last Month</th>
+            <th>Received</th>
+            <th>Resolved</th>
+            <th>Total Pending</th>
+            <th>Avg Resolution Time (Days)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in records %}
+          <tr>
+            <td class="mono">{{ r.month_label }}</td>
+            <td>{{ r.get_source_display }}</td>
+            <td class="mono">{{ r.pending_at_start }}</td>
+            <td class="mono">{{ r.received }}</td>
+            <td class="mono">{{ r.resolved }}</td>
+            <td class="mono">{{ r.pending_at_end }}</td>
+            <td class="mono">{{ r.avg_resolution_days }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

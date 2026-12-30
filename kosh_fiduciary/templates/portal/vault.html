@@ -1,0 +1,16 @@
+{% extends 'base/portal_base.html' %}
+
+{% block portal_heading %}Encrypted Document Vault{% endblock %}
+
+{% block portal_content %}
+<div class="grid-3">
+  {% for d in docs %}
+  <div class="card">
+    <span class="badge badge-forest" style="margin-bottom:10px;">{{ d.get_doc_type_display }}</span>
+    <h3 style="font-size:17px;">{{ d.title }}</h3>
+    <p style="font-size:13px; color:var(--ink-secondary);">{{ d.summary_note }}</p>
+    <div class="mono" style="font-size:12px; color:var(--ink-muted); margin-top:12px;">{{ d.financial_year }} &bull; Uploaded {{ d.uploaded_at }}</div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

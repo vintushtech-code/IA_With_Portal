@@ -1,0 +1,46 @@
+{% extends 'base/public_base.html' %}
+{% load static %}
+
+{% block title %}Case Studies &amp; Client Outcomes — {{ FIRM.short_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container editorial-split">
+    <div>
+      <div class="eyebrow">Anonymized Client Mandates</div>
+      <h1 class="page-title">Real portfolio cleanups, tax-aware transitions, and fee savings.</h1>
+      <p class="lead">Every case below reflects structural improvements in asset allocation, commission elimination, and risk-adjusted clarity—without promising guaranteed market returns.</p>
+    </div>
+    <div class="photo-frame">
+      <img src="{% static 'img/family_legacy.jpg' %}" alt="Indian multi-generational family discussing long-term plans">
+      <div class="photo-caption">Multi-generational family wealth &amp; retirement alignment</div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-bordered" style="background:var(--bg-paper);">
+  <div class="container">
+    <div class="grid-3">
+      {% for cs in case_studies %}
+      <div class="card">
+        <div class="mono" style="font-size:11px; color:var(--accent-copper); margin-bottom:8px;">{{ cs.client_persona }}</div>
+        <h3 style="font-size:18px;">{{ cs.title }}</h3>
+        <p style="font-size:13px; color:var(--ink-muted);"><strong>Challenge:</strong> {{ cs.initial_challenge }}</p>
+        <p style="font-size:13px; color:var(--ink-secondary);"><strong>Intervention:</strong> {{ cs.fiduciary_intervention }}</p>
+        <div class="badge badge-pos" style="margin-top:8px;">Est. Fee/Tax Saved: &#8377;{{ cs.annual_fee_saved_inr }}/yr</div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <h2 class="section-title" style="margin-top:56px;">Client Perspectives</h2>
+    <div class="grid-2" style="margin-top:20px;">
+      {% for t in testimonials %}
+      <blockquote class="card-stone" style="margin:0;">
+        <p class="serif" style="font-size:19px; line-height:1.55; margin-top:0;">&ldquo;{{ t.quote }}&rdquo;</p>
+        <footer class="mono" style="font-size:12px; color:var(--ink-muted);">&mdash; {{ t.client_name }}, {{ t.client_role }}</footer>
+      </blockquote>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

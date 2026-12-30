@@ -1,0 +1,123 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ FIRM.name }} — SEBI Registered Investment Adviser{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/kosh.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <div class="sebi-strip">
+    <div class="container sebi-strip-inner">
+      <div><strong>SEBI IA Reg. No.:</strong> <span class="mono">{{ FIRM.sebi_reg_no }}</span> &nbsp;|&nbsp; <strong>BASL ID:</strong> <span class="mono">{{ FIRM.basl_id }}</span> &nbsp;|&nbsp; Zero-Commission Fee-Only Fiduciary</div>
+      <div><a href="{% url 'compliance:investor_charter' %}">Investor Charter</a> &middot; <a href="{% url 'compliance:complaints' %}">Complaint Data</a> &middot; <a href="{{ FIRM.scores_url }}" target="_blank" rel="noopener">SCORES 2.0</a> &middot; <a href="{{ FIRM.smart_odr_url }}" target="_blank" rel="noopener">SMART ODR</a></div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="{% url 'core:home' %}" class="brand-mark">
+        <div class="brand-monogram">K</div>
+        <div class="brand-text-wrap">
+          <div class="brand-name">{{ FIRM.short_name }}</div>
+          <div class="brand-sub">SEBI Registered Investment Adviser</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="{% url 'core:about' %}">About</a>
+        <a href="{% url 'core:services' %}">Advisory</a>
+        <a href="{% url 'core:fees' %}">Fees</a>
+        <a href="{% url 'calculators:hub' %}">Calculators</a>
+        <a href="{% url 'core:insights' %}">Research</a>
+        <a href="{% url 'core:case_studies' %}">Case Studies</a>
+        <a href="{% url 'compliance:hub' %}">SEBI Compliance</a>
+      </nav>
+
+      <div class="nav-actions">
+        {% if user.is_authenticated %}
+          <a href="{% url 'portal:dashboard' %}" class="btn btn-primary btn-sm">Client Portal</a>
+        {% else %}
+          <a href="{% url 'accounts:login' %}" class="btn btn-outline btn-sm">Client Login</a>
+          <a href="{% url 'consultations:book' %}" class="btn btn-primary btn-sm">Book Discovery Call</a>
+        {% endif %}
+      </div>
+
+      <button class="mobile-toggle" onclick="document.getElementById('mobileDrawer').classList.toggle('open')" aria-label="Toggle Menu">&#9776;</button>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer">
+      <a href="{% url 'core:about' %}">About &amp; Governance</a>
+      <a href="{% url 'core:services' %}">Advisory Services</a>
+      <a href="{% url 'core:fees' %}">Fee Structure</a>
+      <a href="{% url 'calculators:hub' %}">18 Financial Calculators</a>
+      <a href="{% url 'core:insights' %}">Research &amp; Insights</a>
+      <a href="{% url 'core:case_studies' %}">Case Studies</a>
+      <a href="{% url 'compliance:hub' %}">SEBI Compliance Hub</a>
+      <a href="{% url 'core:contact' %}">Contact &amp; Grievance</a>
+      <div style="display:flex; gap:10px; margin-top:16px;">
+        <a href="{% url 'accounts:login' %}" class="btn btn-outline" style="flex:1; border-bottom:1px solid var(--border-strong);">Client Login</a>
+        <a href="{% url 'consultations:book' %}" class="btn btn-primary" style="flex:1;">Book Call</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% if messages %}
+      <div class="container" style="padding-top:20px;">
+        {% for message in messages %}
+          <div class="alert {% if 'error' in message.tags %}alert-error{% elif 'success' in message.tags %}alert-success{% else %}alert-info{% endif %}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="grid-4">
+        <div>
+          <h4>{{ FIRM.short_name }}</h4>
+          <p style="font-size:13px; color:#9CA3AF; line-height:1.6;">Independent, fee-only SEBI-registered investment advisory for Indian families, founders, and NRIs. Zero product commissions.</p>
+          <p class="mono" style="font-size:12px; color:#FCD34D;">Reg: {{ FIRM.sebi_reg_no }} | {{ FIRM.basl_id }}</p>
+        </div>
+        <div>
+          <h4>Practice</h4>
+          <a href="{% url 'core:about' %}">About &amp; Investment Committee</a>
+          <a href="{% url 'core:services' %}">Advisory Mandates</a>
+          <a href="{% url 'core:fees' %}">SEBI-Capped Fee Schedule</a>
+          <a href="{% url 'core:case_studies' %}">Client Case Studies</a>
+          <a href="{% url 'consultations:book' %}">Book Discovery Call</a>
+        </div>
+        <div>
+          <h4>Tools &amp; Research</h4>
+          <a href="{% url 'calculators:hub' %}">All 18 Financial Calculators</a>
+          <a href="{% url 'calculators:detail' 'regular-vs-direct' %}">Regular vs. Direct Leakage</a>
+          <a href="{% url 'calculators:detail' 'mf-health-overlap' %}">MF Health &amp; Overlap Check</a>
+          <a href="{% url 'core:insights' %}">Research &amp; Market Memos</a>
+          <a href="{% url 'accounts:login' %}">Client Portal Login</a>
+        </div>
+        <div>
+          <h4>SEBI Statutory</h4>
+          <a href="{% url 'compliance:investor_charter' %}">Investor Charter</a>
+          <a href="{% url 'compliance:complaints' %}">Monthly Complaint Table</a>
+          <a href="{% url 'compliance:mitc' %}">MITC (Terms &amp; Conditions)</a>
+          <a href="{% url 'compliance:privacy' %}">Privacy Policy</a>
+          <a href="{% url 'compliance:disclaimer' %}">Statutory Disclaimers</a>
+        </div>
+      </div>
+
+      <div class="statutory-box">
+        <strong>Statutory Disclosure:</strong> {{ FIRM.name }} | {{ FIRM.sebi_category }} | SEBI Registration No.: <span class="mono">{{ FIRM.sebi_reg_no }}</span> ({{ FIRM.sebi_validity }}) | BASL Membership ID: <span class="mono">{{ FIRM.basl_id }}</span> | CIN: <span class="mono">{{ FIRM.cin }}</span>.<br>
+        <strong>Registered Office:</strong> {{ FIRM.address }}. <strong>Principal Officer:</strong> {{ FIRM.principal_officer }} ({{ FIRM.principal_email }}, {{ FIRM.principal_phone }}). <strong>Compliance &amp; Grievance Officer:</strong> {{ FIRM.compliance_officer }} ({{ FIRM.grievance_email }}).<br>
+        <strong>SEBI Regional Office:</strong> {{ FIRM.sebi_regional_office }}. Investment in securities market are subject to market risks. Read all the related documents carefully before investing. Registration granted by SEBI, membership of BASL, and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

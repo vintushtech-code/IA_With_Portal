@@ -1,0 +1,53 @@
+{% extends 'base/public_base.html' %}
+{% load static %}
+
+{% block title %}{{ calc.title }} — {{ FIRM.short_name }}{% endblock %}
+
+{% block content %}
+<section class="section" style="padding-top:40px;">
+  <div class="container">
+    <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <a href="{% url 'calculators:hub' %}" class="mono" style="font-size:12px; color:var(--accent-forest);">&larr; All 18 Calculators</a>
+      <div style="display:flex; gap:8px;">
+        <button type="button" id="btnExportCsv" class="btn btn-outline btn-sm">Export Schedule (CSV)</button>
+        <button type="button" onclick="window.print()" class="btn btn-outline btn-sm">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <div class="eyebrow" style="margin-top:16px;">{{ calc.category }}</div>
+    <h1 class="page-title">{{ calc.title }}</h1>
+    <p class="lead" style="margin-bottom:20px;">{{ calc.desc }}</p>
+
+    <div id="calcPresets" class="no-print" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px;"></div>
+
+    <div class="editorial-split" style="align-items:start;">
+      <div class="card" id="calcInputs"></div>
+
+      <div class="card" style="border-top:4px solid var(--accent-forest);">
+        <div class="eyebrow">Computed Output</div>
+        <div id="calcResults" class="grid-2" style="gap:16px; margin-bottom:20px;"></div>
+        <div id="calcChartWrap" style="margin-bottom:20px;"></div>
+        <div id="calcBarWrap" style="margin-bottom:20px;"></div>
+        <div id="calcNote" style="font-size:13px; color:var(--ink-secondary); padding:12px 14px; background:var(--bg-stone); border:1px solid var(--border-hairline);"></div>
+      </div>
+    </div>
+
+    <div style="margin-top:32px;">
+      <h3 style="font-size:18px;">Year-by-Year / Breakdown Schedule</h3>
+      <div class="table-wrap" id="calcTableWrap"></div>
+    </div>
+
+    <div class="no-print" style="margin-top:48px; padding-top:28px; border-top:1px solid var(--border-hairline);">
+      <div class="eyebrow">Switch Calculator</div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        {% for item in all_calculators %}
+          <a href="{% url 'calculators:detail' item.slug %}" class="btn btn-sm {% if item.slug == calc.slug %}btn-primary{% else %}btn-outline{% endif %}">{{ item.title }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>window.CALC_SLUG = "{{ calc.slug }}";</script>
+<script src="{% static 'js/calculators.js' %}"></script>
+{% endblock %}

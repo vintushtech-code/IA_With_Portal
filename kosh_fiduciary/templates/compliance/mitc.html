@@ -1,0 +1,22 @@
+{% extends 'base/public_base.html' %}
+
+{% block title %}MITC — Most Important Terms &amp; Conditions — {{ FIRM.short_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:920px;">
+    <div class="eyebrow">Mandatory SEBI IA Disclosure</div>
+    <h1 class="page-title">Most Important Terms &amp; Conditions (MITC)</h1>
+    <div class="card" style="margin-top:24px;">
+      <ol style="line-height:1.9; color:var(--ink-secondary); padding-left:20px;">
+        <li><strong>Non-Execution &amp; Fee-Only Separation:</strong> {{ FIRM.name }} provides investment advice solely on a fee-only basis and does not execute trades or earn commissions on recommended Direct Plan securities.</li>
+        <li><strong>Statutory Fee Cap:</strong> Under SEBI (IA) Regulations, fees are capped at <strong>&#8377;1,51,000 per annum per family</strong> under Fixed-Fee mode OR <strong>2.5% of AUA per annum</strong> under AUA mode.</li>
+        <li><strong>Mandatory Risk Profiling:</strong> Advice is strictly conditioned on completion of your Risk Profile and Investment Policy Statement (IPS).</li>
+        <li><strong>No Assured Returns:</strong> Securities investments are subject to market risks; no assurance or guarantee of returns is implied.</li>
+        <li><strong>Termination &amp; Pro-Rata Refund:</strong> Either party may terminate the agreement with 30 days' written notice; unutilized advance fees are refunded on a pro-rata basis as per SEBI rules.</li>
+        <li><strong>Grievance &amp; ODR:</strong> Grievances are resolved within 21 calendar days, failing which investors may escalate to <a href="{{ FIRM.scores_url }}" target="_blank" style="text-decoration:underline;">SCORES 2.0</a> or <a href="{{ FIRM.smart_odr_url }}" target="_blank" style="text-decoration:underline;">SMART ODR</a>.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends 'base/public_base.html' %}
+{% load static %}
+
+{% block title %}18 Financial Calculators — {{ FIRM.short_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="editorial-split" style="margin-bottom:32px;">
+      <div>
+        <div class="eyebrow">Quantitative Planning Suite</div>
+        <h1 class="page-title">18 Institutional Financial Calculators</h1>
+        <p class="lead">Model SIPs, Step-Up compounding, Regular-vs-Direct commission leakage, SWP longevity, Home Loan prepayment arbitrage, Mutual Fund health, and Capital Gains tax—with live growth charts and CSV exports.</p>
+      </div>
+      <div class="photo-frame">
+        <img src="{% static 'img/calculators_desk.jpg' %}" alt="Analytical financial workspace with ledger and brass ruler">
+        <div class="photo-caption">Empirical Financial Modeling &amp; Cash-Flow Diagnostics</div>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:24px; padding:16px; background:var(--bg-paper); border:1px solid var(--border-hairline);">
+      <div style="display:flex; flex-wrap:wrap; gap:8px;" id="calcTabs">
+        <button type="button" class="btn btn-sm btn-primary" data-cat="all" onclick="filterCalcs('all', this)">All (18)</button>
+        <button type="button" class="btn btn-sm btn-outline" data-cat="Core Wealth" onclick="filterCalcs('Core Wealth', this)">Core Wealth</button>
+        <button type="button" class="btn btn-sm btn-outline" data-cat="Retirement & Cashflow" onclick="filterCalcs('Retirement & Cashflow', this)">Retirement</button>
+        <button type="button" class="btn btn-sm btn-outline" data-cat="Goal Planning" onclick="filterCalcs('Goal Planning', this)">Goals &amp; Home</button>
+        <button type="button" class="btn btn-sm btn-outline" data-cat="Portfolio Diagnostics" onclick="filterCalcs('Portfolio Diagnostics', this)">Portfolio</button>
+        <button type="button" class="btn btn-sm btn-outline" data-cat="Tax & Protection" onclick="filterCalcs('Tax & Protection', this)">Tax &amp; Protection</button>
+      </div>
+      <input type="text" id="calcSearch" placeholder="Search calculators (e.g. SIP, SWP, Tax)..." style="max-width:280px; min-height:38px;" oninput="searchCalcs()">
+    </div>
+
+    <div class="grid-3" id="calcGrid">
+      {% for c in calculators %}
+      <a href="{% url 'calculators:detail' c.slug %}" class="card calc-card" data-cat="{{ c.category }}" data-title="{{ c.title|lower }} {{ c.desc|lower }}" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="mono" style="font-size:11px; color:var(--accent-copper); margin-bottom:8px;">{{ c.category }}</div>
+          <h3 style="font-size:18px; margin-bottom:8px;">{{ c.title }}</h3>
+          <p style="font-size:14px; color:var(--ink-secondary); margin:0;">{{ c.desc }}</p>
+        </div>
+        <div class="mono" style="margin-top:16px; font-size:12px; color:var(--accent-forest); font-weight:600;">Launch Calculator &rarr;</div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<script>
+let activeCat = 'all';
+function filterCalcs(cat, btn) {
+  activeCat = cat;
+  document.querySelectorAll('#calcTabs button').forEach(b => {
+    b.className = b === btn ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline';
+  });
+  searchCalcs();
+}
+function searchCalcs() {
+  const q = document.getElementById('calcSearch').value.trim().toLowerCase();
+  document.querySelectorAll('.calc-card').forEach(card => {
+    const catMatch = activeCat === 'all' || card.dataset.cat === activeCat;
+    const textMatch = !q || card.dataset.title.includes(q);
+    card.style.display = (catMatch && textMatch) ? 'flex' : 'none';
+  });
+}
+</script>
+{% endblock %}

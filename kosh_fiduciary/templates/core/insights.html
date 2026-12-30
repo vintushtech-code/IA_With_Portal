@@ -1,0 +1,46 @@
+{% extends 'base/public_base.html' %}
+{% load static %}
+
+{% block title %}Research &amp; Market Memos — {{ FIRM.short_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container editorial-split">
+    <div>
+      <div class="eyebrow">Investment Research</div>
+      <h1 class="page-title">Evidence-led memos on asset allocation, tax, and behaviour.</h1>
+      <p class="lead">No daily market noise or stock tips. We publish long-form analytical notes grounded in Indian market history and SEBI fiduciary standards.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:20px;">
+        <a href="{% url 'core:insights' %}" class="btn {% if not active_category %}btn-primary{% else %}btn-outline{% endif %} btn-sm">All Memos</a>
+        <a href="?category=asset_allocation" class="btn {% if active_category == 'asset_allocation' %}btn-primary{% else %}btn-outline{% endif %} btn-sm">Asset Allocation</a>
+        <a href="?category=regulatory" class="btn {% if active_category == 'regulatory' %}btn-primary{% else %}btn-outline{% endif %} btn-sm">SEBI &amp; Fiduciary</a>
+        <a href="?category=behavioural" class="btn {% if active_category == 'behavioural' %}btn-primary{% else %}btn-outline{% endif %} btn-sm">Behavioural</a>
+      </div>
+    </div>
+    <div class="photo-frame">
+      <img src="{% static 'img/insights_library.jpg' %}" alt="Private wealth research library with financial journals">
+      <div class="photo-caption">Kosh Fiduciary Research Desk &amp; Empirical Archive</div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-bordered" style="background:var(--bg-paper);">
+  <div class="container">
+    <div class="grid-3">
+      {% for article in articles %}
+      <article class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="mono" style="font-size:11px; color:var(--accent-copper); margin-bottom:8px;">{{ article.get_category_display }} &bull; {{ article.read_minutes }} min read</div>
+          <h3 style="font-size:19px;"><a href="{% url 'core:insight_detail' article.slug %}">{{ article.title }}</a></h3>
+          <p style="font-size:14px; color:var(--ink-secondary);">{{ article.summary }}</p>
+        </div>
+        <div style="padding-top:14px; border-top:1px solid var(--border-hairline); display:flex; justify-content:space-between; font-size:12px; color:var(--ink-muted);">
+          <span>{{ article.published_date }}</span>
+          <a href="{% url 'core:insight_detail' article.slug %}" style="color:var(--accent-forest); font-weight:600;">Read Memo &rarr;</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

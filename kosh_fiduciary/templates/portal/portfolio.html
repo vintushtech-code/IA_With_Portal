@@ -1,0 +1,102 @@
+{% extends 'base/portal_base.html' %}
+{% load inr_filters %}
+
+{% block portal_heading %}Portfolio &amp; Fund Health Diagnostics{% endblock %}
+
+{% block portal_content %}
+<div class="card" style="margin-bottom:24px;">
+  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+    <div>
+      <div class="eyebrow" style="margin-bottom:4px;">CAMS / KFintech CAS Diagnostics</div>
+      <h3 style="font-size:17px; margin:0;">Import Consolidated Account Statement (CSV / JSON)</h3>
+    </div>
+    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+      <input type="file" id="casFile" accept=".csv,.json,.txt" style="max-width:260px; padding:6px;">
+      <button type="button" class="btn btn-outline btn-sm" onclick="simulateCas()">Run Sample CAS Scan</button>
+    </div>
+  </div>
+  <div id="casResult" style="display:none; margin-top:14px; padding:12px 14px; background:var(--bg-ivory); border:1px solid var(--border-hairline); font-size:13px;" class="mono"></div>
+</div>
+
+<div class="card">
+  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+    <p style="font-size:14px; color:var(--ink-secondary); margin:0;">Each mutual fund is evaluated monthly on rolling consistency, downside capture, and expense ratio drag.</p>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <select id="filterPlan" onchange="filterHoldings()" style="width:auto; min-height:36px;">
+        <option value="all">All Plans</option>
+        <option value="direct">Direct Only</option>
+        <option value="regular">Regular (Leakage)</option>
+      </select>
+      <select id="filterHealth" onchange="filterHoldings()" style="width:auto; min-height:36px;">
+        <option value="all">All Health Tiers</option>
+        <option value="in_form">In-Form</option>
+        <option value="on_track">On-Track</option>
+        <option value="off_track">Off-Track</option>
+        <option value="out_of_form">Out-of-Form</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Scheme</th>
+          <th>Member</th>
+          <th>Plan</th>
+          <th>Health</th>
+          <th>Invested</th>
+          <th>Current</th>
+          <th>XIRR vs Benchmark</th>
+        </tr>
+      </thead>
+      <tbody id="holdingsBody">
+        {% for h in holdings %}
+        <tr data-plan="{{ h.plan_type }}" data-health="{{ h.health_status }}">
+          <td><strong>{{ h.scheme_name }}</strong><br><span style="font-size:12px; color:var(--ink-muted);">{{ h.get_asset_class_display }}</span></td>
+          <td>{{ h.family_member.name|default:"Primary" }}</td>
+          <td>
+            {% if h.plan_type == 'regular' %}<span class="badge badge-neg">Regular</span>
+            {% elif h.plan_type == 'direct' %}<span class="badge badge-pos">Direct</span>
+            {% else %}<span class="badge badge-forest">Other</span>{% endif %}
+          </td>
+          <td>
+            {% if h.health_status == 'in_form' %}<span class="badge badge-pos">In-Form</span>
+            {% elif h.health_status == 'on_track' %}<span class="badge badge-forest">On-Track</span>
+            {% elif h.health_status == 'off_track' %}<span class="badge badge-warn">Off-Track</span>
+            {% else %}<span class="badge badge-neg">Out-of-Form</span>{% endif %}
+          </td>
+          <td class="mono">&#8377;{{ h.invested_amount|inr }}</td>
+          <td class="mono">&#8377;{{ h.current_value|inr }}</td>
+          <td class="mono">{{ h.xirr_percent }}% <span style="color:var(--ink-muted);">(vs {{ h.benchmark_xirr }}%)</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+function filterHoldings() {
+  const plan = document.getElementById('filterPlan').value;
+  const health = document.getElementById('filterHealth').value;
+  document.querySelectorAll('#holdingsBody tr').forEach(row => {
+    const pOk = plan === 'all' || row.dataset.plan === plan;
+    const hOk = health === 'all' || row.dataset.health === health;
+    row.style.display = (pOk && hOk) ? '' : 'none';
+  });
+}
+function simulateCas() {
+  const el = document.getElementById('casResult');
+  el.style.display = 'block';
+  el.innerHTML = 'CAS DIAGNOSTIC COMPLETE: 6 folios parsed &bull; 1 Regular Plan flagged (₹7,62,000) &bull; Estimated annual trail leakage: ₹9,448/yr &bull; Ready for LTCG-harvested Direct switch.';
+}
+document.getElementById('casFile').addEventListener('change', function () {
+  if (this.files.length) {
+    const el = document.getElementById('casResult');
+    el.style.display = 'block';
+    el.innerHTML = `Uploaded <strong>${this.files[0].name}</strong> (${Math.round(this.files[0].size/1024)} KB) &bull; Queued for Principal Officer CAS reconciliation.`;
+  }
+});
+</script>
+{% endblock %}

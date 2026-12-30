@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Client Portal — {{ FIRM.short_name }}{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/kosh.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <div class="portal-shell">
+    <aside class="portal-sidebar">
+      <div>
+        <a href="{% url 'core:home' %}" style="display:flex; align-items:center; gap:10px; margin-bottom:28px;">
+          <div class="brand-monogram" style="background:#FFFFFF; color:var(--accent-forest);">K</div>
+          <div>
+            <div style="font-weight:700; color:#FFFFFF; font-size:15px;">{{ FIRM.short_name }}</div>
+            <div class="mono" style="font-size:11px; color:#A7F3D0;">{{ user.client_code|default:"CLIENT PORTAL" }}</div>
+          </div>
+        </a>
+
+        <nav class="portal-nav" aria-label="Client Portal Navigation">
+          <a href="{% url 'portal:dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Wealth Overview</a>
+          <a href="{% url 'portal:portfolio' %}" class="{% if request.resolver_match.url_name == 'portfolio' %}active{% endif %}">Portfolio &amp; Health</a>
+          <a href="{% url 'portal:goals' %}" class="{% if request.resolver_match.url_name == 'goals' %}active{% endif %}">Goals &amp; Roadmap</a>
+          <a href="{% url 'portal:risk_profile' %}" class="{% if request.resolver_match.url_name == 'risk_profile' %}active{% endif %}">Risk Profile &amp; IPS</a>
+          <a href="{% url 'portal:recommendations' %}" class="{% if request.resolver_match.url_name == 'recommendations' %}active{% endif %}">Advisory Audit Log</a>
+          <a href="{% url 'portal:agreements' %}" class="{% if request.resolver_match.url_name == 'agreements' %}active{% endif %}">MITC &amp; Fee Invoices</a>
+          <a href="{% url 'portal:vault' %}" class="{% if request.resolver_match.url_name == 'vault' %}active{% endif %}">Document Vault</a>
+          <a href="{% url 'portal:messages' %}" class="{% if request.resolver_match.url_name == 'messages' %}active{% endif %}">Advisor Desk</a>
+        </nav>
+      </div>
+
+      <div style="padding-top:20px; border-top:1px solid rgba(255,255,255,0.12); font-size:12px;">
+        <div style="color:#9CA3AF;">Signed in as</div>
+        <div style="color:#FFFFFF; font-weight:600; margin-bottom:10px;">{{ user.get_full_name|default:user.username }}</div>
+        <div style="display:flex; gap:8px;">
+          <a href="{% url 'core:home' %}" class="btn btn-outline btn-sm" style="color:#fff; border-color:rgba(255,255,255,0.25); flex:1;">Public Site</a>
+          <a href="{% url 'accounts:logout' %}" class="btn btn-copper btn-sm" style="flex:1;">Sign Out</a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="portal-main">
+      <div class="portal-topbar">
+        <div>
+          <div class="eyebrow" style="margin-bottom:2px;">SEBI IA Reg. {{ FIRM.sebi_reg_no }} &bull; Fiduciary Portal</div>
+          <h1 style="font-size:24px; margin:0;">{% block portal_heading %}Client Wealth Overview{% endblock %}</h1>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span class="badge badge-pos">{{ user.get_kyc_status_display }}</span>
+          <a href="{% url 'calculators:hub' %}" class="btn btn-outline btn-sm">Calculators</a>
+          <a href="{% url 'consultations:book' %}" class="btn btn-primary btn-sm">Schedule Review</a>
+          <button type="button" class="btn btn-outline btn-sm portal-mobile-more-btn" onclick="document.getElementById('portalMobileDrawer').classList.toggle('open')">Menu &#9776;</button>
+        </div>
+      </div>
+
+      <div id="portalMobileDrawer" class="portal-mobile-drawer">
+        <a href="{% url 'portal:risk_profile' %}">Risk Profile &amp; IPS</a>
+        <a href="{% url 'portal:agreements' %}">MITC &amp; Fee Invoices</a>
+        <a href="{% url 'portal:vault' %}">Document Vault</a>
+        <a href="{% url 'core:home' %}">Public Website</a>
+        <a href="{% url 'accounts:logout' %}" style="color:var(--status-neg);">Sign Out</a>
+      </div>
+
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert {% if 'error' in message.tags %}alert-error{% elif 'success' in message.tags %}alert-success{% else %}alert-info{% endif %}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+
+      {% block portal_content %}{% endblock %}
+    </div>
+  </div>
+
+  <nav class="portal-mobile-nav" aria-label="Mobile Portal Navigation">
+    <a href="{% url 'portal:dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Overview</a>
+    <a href="{% url 'portal:portfolio' %}" class="{% if request.resolver_match.url_name == 'portfolio' %}active{% endif %}">Portfolio</a>
+    <a href="{% url 'portal:goals' %}" class="{% if request.resolver_match.url_name == 'goals' %}active{% endif %}">Goals</a>
+    <a href="{% url 'portal:recommendations' %}" class="{% if request.resolver_match.url_name == 'recommendations' %}active{% endif %}">Audit Log</a>
+    <a href="{% url 'portal:messages' %}" class="{% if request.resolver_match.url_name == 'messages' %}active{% endif %}">Advisor</a>
+  </nav>
+</body>
+</html>

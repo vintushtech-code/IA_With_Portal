@@ -1,0 +1,59 @@
+{% extends 'base/public_base.html' %}
+{% load static %}
+
+{% block title %}SEBI Compliance &amp; Statutory Disclosures — {{ FIRM.short_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="eyebrow">Regulatory Governance</div>
+    <div class="editorial-split" style="margin-bottom:28px;">
+      <div>
+        <h1 class="page-title">SEBI Investment Adviser Compliance Hub</h1>
+        <p class="lead">Statutory disclosures published in accordance with SEBI (Investment Advisers) Regulations, 2013 and subsequent circulars on Investor Charter, Annexure B Complaint Reporting, MITC, SCORES 2.0, and SMART ODR.</p>
+      </div>
+      <div class="photo-frame">
+        <img src="{% static 'img/bkc_meeting_room.jpg' %}" alt="Kosh Fiduciary Compliance & Client Review Room in Mumbai BKC" loading="lazy">
+        <div class="photo-caption">BKC Compliance &amp; Fiduciary Governance Desk</div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:32px;">
+      <a href="{% url 'compliance:investor_charter' %}" class="card">
+        <div class="mono" style="font-size:11px; color:var(--accent-copper);">STATUTORY CHARTER</div>
+        <h3>Investor Charter</h3>
+        <p style="font-size:14px; color:var(--ink-secondary); margin:0;">Vision, mission, services provided, investor rights, dos &amp; don'ts, and expected timelines.</p>
+      </a>
+      <a href="{% url 'compliance:complaints' %}" class="card">
+        <div class="mono" style="font-size:11px; color:var(--accent-copper);">ANNEXURE B (BY 7TH MONTHLY)</div>
+        <h3>Monthly Complaint Data</h3>
+        <p style="font-size:14px; color:var(--ink-secondary); margin:0;">Audited monthly log of investor complaints across Direct, SCORES 2.0, and other channels.</p>
+      </a>
+      <a href="{% url 'compliance:mitc' %}" class="card">
+        <div class="mono" style="font-size:11px; color:var(--accent-copper);">MANDATORY ONBOARDING</div>
+        <h3>MITC (Terms &amp; Conditions)</h3>
+        <p style="font-size:14px; color:var(--ink-secondary); margin:0;">Most Important Terms &amp; Conditions: fee caps, conflict-of-interest, and termination rights.</p>
+      </a>
+    </div>
+
+    <div class="card" style="margin-top:32px;">
+      <div class="eyebrow">3-Tier Grievance Escalation Matrix</div>
+      <h2 style="font-size:22px;">How Investor Grievances Are Resolved</h2>
+      <div class="grid-3" style="margin-top:16px;">
+        <div class="card-stone">
+          <div class="mono" style="font-size:12px; font-weight:600; color:var(--accent-forest);">TIER 1 &bull; DIRECT TO IA (21-DAY SLA)</div>
+          <p style="font-size:14px; margin:8px 0 0;">Write to <strong>{{ FIRM.compliance_officer }}</strong> at <span class="mono">{{ FIRM.grievance_email }}</span> or <a href="{% url 'core:contact' %}" style="text-decoration:underline;">log a ticket online</a>.</p>
+        </div>
+        <div class="card-stone">
+          <div class="mono" style="font-size:12px; font-weight:600; color:var(--accent-forest);">TIER 2 &bull; SEBI SCORES 2.0</div>
+          <p style="font-size:14px; margin:8px 0 0;">If unresolved within 21 calendar days, lodge a complaint on <a href="{{ FIRM.scores_url }}" target="_blank" style="text-decoration:underline; color:var(--accent-forest);">scores.sebi.gov.in</a> (2-tier BASL &amp; SEBI review).</p>
+        </div>
+        <div class="card-stone">
+          <div class="mono" style="font-size:12px; font-weight:600; color:var(--accent-forest);">TIER 3 &bull; SMART ODR</div>
+          <p style="font-size:14px; margin:8px 0 0;">Invoke online conciliation/arbitration via <a href="{{ FIRM.smart_odr_url }}" target="_blank" style="text-decoration:underline; color:var(--accent-forest);">smartodr.in</a> if dissatisfied with SCORES resolution.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

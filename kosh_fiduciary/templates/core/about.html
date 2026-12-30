@@ -1,0 +1,59 @@
+{% extends 'base/public_base.html' %}
+{% load static %}
+
+{% block title %}About &amp; Governance — {{ FIRM.short_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container editorial-split">
+    <div>
+      <div class="eyebrow">Institutional Governance</div>
+      <h1 class="page-title">Built on CFA Institute ethics and SEBI fiduciary law.</h1>
+      <p class="lead">
+        {{ FIRM.name }} was founded in Mumbai to give Indian investors an alternative to commission-driven product pushing. Our Investment Committee operates on documented rules, rolling-return evidence, and strict conflict-of-interest separation.
+      </p>
+      <div class="card-stone" style="margin-top:24px;">
+        <div class="mono" style="font-size:12px; color:var(--accent-forest); font-weight:600;">ZERO-COMMISSION FIDUCIARY PLEDGE</div>
+        <p style="font-size:14px; margin:8px 0 0; color:var(--ink-secondary);">
+          Neither {{ FIRM.short_name }} nor any of its directors, employees, or associates receive distribution commissions, referral fees, or soft-dollar incentives from any AMC, insurer, or brokerage.
+        </p>
+      </div>
+    </div>
+    <div class="photo-frame">
+      <img src="{% static 'img/about_boardroom.jpg' %}" alt="Principal Officer reviewing portfolio charts in Mumbai boardroom">
+      <div class="photo-caption">Quarterly Investment Committee review at BKC, Mumbai</div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-bordered" style="background:var(--bg-paper);">
+  <div class="container">
+    <div class="eyebrow">Leadership &amp; Statutory Officers</div>
+    <h2 class="section-title">Principal Officer &amp; Advisory Team</h2>
+    <div class="grid-3" style="margin-top:24px;">
+      {% for member in team %}
+      <div class="card" style="padding:20px;">
+        <div class="portrait-frame" style="margin-bottom:16px; border:1px solid var(--border-hairline);">
+          {% if member.order == 1 %}
+            <img src="{% static 'img/about_boardroom.jpg' %}" alt="{{ member.name }}" loading="lazy">
+          {% elif member.order == 2 %}
+            <img src="{% static 'img/team_meera.jpg' %}" alt="{{ member.name }}" loading="lazy">
+          {% else %}
+            <img src="{% static 'img/team_vikramaditya.jpg' %}" alt="{{ member.name }}" loading="lazy">
+          {% endif %}
+        </div>
+        {% if member.is_principal_officer %}
+          <span class="badge badge-forest" style="margin-bottom:10px;">SEBI Principal Officer</span>
+        {% else %}
+          <span class="badge badge-warn" style="margin-bottom:10px;">Governance &amp; Research</span>
+        {% endif %}
+        <h3 style="font-size:19px; margin-bottom:4px;">{{ member.name }}</h3>
+        <div style="font-size:13px; font-weight:600; color:var(--accent-copper); margin-bottom:10px;">{{ member.designation }}</div>
+        <div class="mono" style="font-size:11px; color:var(--ink-muted); margin-bottom:12px;">{{ member.credentials }}</div>
+        <p style="font-size:14px; color:var(--ink-secondary); margin:0;">{{ member.bio }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

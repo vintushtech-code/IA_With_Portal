@@ -1,0 +1,30 @@
+{% extends 'base/portal_base.html' %}
+{% load inr_filters %}
+
+{% block portal_heading %}SEBI Advisory Audit Log &amp; Recommendations{% endblock %}
+
+{% block portal_content %}
+<div style="display:grid; gap:16px;">
+  {% for r in recs %}
+  <div class="card">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px;">
+      <div>
+        <span class="badge {% if r.action == 'switch' or r.action == 'exit' %}badge-warn{% else %}badge-forest{% endif %}">{{ r.get_action_display }}</span>
+        <span class="mono" style="font-size:12px; color:var(--ink-muted); margin-left:8px;">Issued {{ r.issued_at|date:"d M Y" }}</span>
+      </div>
+      {% if r.status == 'pending' %}
+        <form method="post" action="{% url 'portal:ack_rec' r.id %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-primary btn-sm">Acknowledge Recommendation</button>
+        </form>
+      {% else %}
+        <span class="badge badge-pos">{{ r.get_status_display }}</span>
+      {% endif %}
+    </div>
+    <h3 style="font-size:18px; margin-bottom:6px;">{{ r.instrument_name }}</h3>
+    <p style="font-size:14px; color:var(--ink-secondary); margin:0;">{{ r.rationale }}</p>
+    <div class="mono" style="font-size:12px; color:var(--ink-muted); margin-top:10px;">Amount: &#8377;{{ r.amount_inr|inr }}</div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

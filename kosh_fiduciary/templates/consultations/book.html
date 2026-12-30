@@ -1,0 +1,79 @@
+{% extends 'base/public_base.html' %}
+{% load static %}
+
+{% block title %}Book Discovery Call — {{ FIRM.short_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container grid-2">
+    <div>
+      <div class="eyebrow">30-Minute Fiduciary Discovery</div>
+      <h1 class="page-title">Schedule an Exploratory Call with Our Principal Officer</h1>
+      <p style="color:var(--ink-secondary);">No sales pitch. We review your current financial structure, explain our flat-fee vs. AUA engagement, and confirm mutual fit.</p>
+      <div class="photo-frame" style="margin-top:24px;">
+        <img src="{% static 'img/bkc_meeting_room.jpg' %}" alt="Private client meeting room in BKC Mumbai" loading="lazy">
+        <div class="photo-caption">Private Discovery &amp; Portfolio Review Room, BKC Mumbai</div>
+      </div>
+      <div class="card-stone" style="margin-top:20px;">
+        <h3 style="font-size:16px;">Already have a booking reference?</h3>
+        <form method="get" action="{% url 'consultations:track' %}" style="display:flex; gap:8px;">
+          <input type="text" name="ref" placeholder="e.g. KFA-BK-8492" required>
+          <button type="submit" class="btn btn-outline">Track</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      {% if created_booking %}
+        <div class="alert alert-success">
+          <strong>Booking Confirmed!</strong> Reference Code: <span class="mono">{{ created_booking.reference_code }}</span><br>
+          Date: {{ created_booking.preferred_date }} at {{ created_booking.preferred_slot }}
+        </div>
+      {% endif %}
+      <form method="post">
+        {% csrf_token %}
+        <div style="margin-bottom:14px;"><label>Full Name</label><input type="text" name="full_name" required></div>
+        <div class="grid-2" style="gap:12px; margin-bottom:14px;">
+          <div><label>Email</label><input type="email" name="email" required></div>
+          <div><label>Phone</label><input type="text" name="phone" required></div>
+        </div>
+        <div class="grid-2" style="gap:12px; margin-bottom:14px;">
+          <div><label>City</label><input type="text" name="city" value="Mumbai"></div>
+          <div>
+            <label>Mandate Topic</label>
+            <select name="topic">
+              <option value="portfolio_audit">Portfolio &amp; Commission Leakage Audit</option>
+              <option value="comprehensive_plan">Comprehensive Financial Plan</option>
+              <option value="retirement_swp">Retirement &amp; SWP Structuring</option>
+              <option value="nri_advisory">NRI Cross-Border Planning</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2" style="gap:12px; margin-bottom:14px;">
+          <div><label>Preferred Date</label><input type="date" name="preferred_date" required></div>
+          <div>
+            <label>Time Slot (IST)</label>
+            <select name="preferred_slot">
+              <option>10:00 AM IST</option>
+              <option>11:30 AM IST</option>
+              <option>03:00 PM IST</option>
+              <option>05:00 PM IST</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-bottom:14px;">
+          <label>Investable Surplus Band</label>
+          <select name="investable_surplus_band">
+            <option>&#8377;25L &ndash; &#8377;1Cr</option>
+            <option>&#8377;1Cr &ndash; &#8377;3Cr</option>
+            <option>&#8377;3Cr &ndash; &#8377;10Cr</option>
+            <option>&#8377;10Cr+</option>
+          </select>
+        </div>
+        <div style="margin-bottom:18px;"><label>Context / Questions (Optional)</label><textarea name="notes" rows="3"></textarea></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Confirm Discovery Call</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

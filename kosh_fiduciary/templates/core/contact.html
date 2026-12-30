@@ -1,0 +1,44 @@
+{% extends 'base/public_base.html' %}
+
+{% block title %}Contact &amp; Grievance Redressal — {{ FIRM.short_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container grid-2">
+    <div>
+      <div class="eyebrow">Direct Regulatory Contact</div>
+      <h1 class="page-title">Contact &amp; 21-Day Investor Grievance Desk</h1>
+      <p style="color:var(--ink-secondary);">For advisory inquiries, compliance disclosures, or formal investor grievances under SEBI IA Regulations, reach our Principal or Compliance Officer directly.</p>
+      <div class="card" style="margin-top:24px;">
+        <h3 style="font-size:17px;">Registered Office &amp; Statutory Officers</h3>
+        <p style="font-size:14px; color:var(--ink-secondary);">{{ FIRM.address }}</p>
+        <p class="mono" style="font-size:13px;">
+          <strong>Principal Officer:</strong> {{ FIRM.principal_officer }}<br>
+          Email: {{ FIRM.principal_email }} | Tel: {{ FIRM.principal_phone }}<br><br>
+          <strong>Compliance &amp; Grievance Officer:</strong> {{ FIRM.compliance_officer }}<br>
+          Email: {{ FIRM.grievance_email }}
+        </p>
+        <hr style="border:none; border-top:1px solid var(--border-hairline); margin:16px 0;">
+        <p style="font-size:13px; color:var(--ink-muted); margin:0;">
+          If unresolved within 21 calendar days, escalate via <a href="{{ FIRM.scores_url }}" target="_blank" style="color:var(--accent-forest); text-decoration:underline;">SEBI SCORES 2.0</a> or <a href="{{ FIRM.smart_odr_url }}" target="_blank" style="color:var(--accent-forest); text-decoration:underline;">SMART ODR</a>.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:22px;">Submit Inquiry or Grievance</h2>
+      <form method="post">
+        {% csrf_token %}
+        <div style="margin-bottom:14px;"><label>Full Name</label><input type="text" name="name" required></div>
+        <div class="grid-2" style="gap:12px; margin-bottom:14px;">
+          <div><label>Email</label><input type="email" name="email" required></div>
+          <div><label>Phone</label><input type="text" name="phone"></div>
+        </div>
+        <div style="margin-bottom:14px;"><label>Subject</label><input type="text" name="subject" required></div>
+        <div style="margin-bottom:18px;"><label>Details</label><textarea name="description" rows="4" required></textarea></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Log Inquiry / Grievance</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'base/portal_base.html' %}
+{% load inr_filters %}
+
+{% block portal_heading %}Financial Goals &amp; Funding Roadmap{% endblock %}
+
+{% block portal_content %}
+<div class="grid-2">
+  {% for g in goals %}
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <span class="badge badge-forest">Target {{ g.target_year }}</span>
+      <span class="mono" style="font-size:12px; color:var(--accent-copper);">{{ g.get_priority_display }} Priority</span>
+    </div>
+    <h3 style="font-size:19px;">{{ g.title }}</h3>
+    <div class="mono" style="font-size:13px; color:var(--ink-secondary); margin-bottom:12px;">
+      Allocated: &#8377;{{ g.current_allocated|inr }} / Target: &#8377;{{ g.target_corpus|inr }} ({{ g.funded_percent }}%)
+    </div>
+    <div style="height:10px; background:var(--bg-stone); border:1px solid var(--border-hairline); margin-bottom:14px;">
+      <div style="width:{{ g.funded_percent }}%; height:100%; background:var(--accent-forest);"></div>
+    </div>
+    <div class="mono" style="font-size:12px; color:var(--ink-muted); margin-bottom:16px;">
+      Active SIP: &#8377;{{ g.monthly_sip_active|inr }}/mo &bull; Required: &#8377;{{ g.monthly_sip_required|inr }}/mo
+    </div>
+
+    <div style="padding-top:12px; border-top:1px solid var(--border-hairline);">
+      <label for="boost_{{ g.id }}" style="font-size:12px;">What-If SIP Boost: +&#8377;<span id="boostVal_{{ g.id }}" class="mono">5,000</span>/mo</label>
+      <input type="range" id="boost_{{ g.id }}" min="0" max="50000" step="2500" value="5000"
+             oninput="calcBoost({{ g.id }}, {{ g.target_corpus|floatformat:0 }}, {{ g.current_allocated|floatformat:0 }}, {{ g.monthly_sip_active|floatformat:0 }}, {{ g.target_year }})">
+      <div id="boostOut_{{ g.id }}" class="mono" style="font-size:12px; color:var(--accent-forest); margin-top:4px;"></div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<script>
+function calcBoost(id, target, current, activeSip, targetYear) {
+  const boost = parseFloat(document.getElementById('boost_' + id).value);
+  document.getElementById('boostVal_' + id).textContent = boost.toLocaleString('en-IN');
+  const sip = activeSip + boost;
+  const r = 0.12 / 12;
+  let bal = current, months = 0;
+  while (bal < target && months < 480 && sip > 0) {
+    bal = (bal + sip) * (1 + r);
+    months++;
+  }
+  const newYr = 2026 + Math.ceil(months / 12);
+  const savedYrs = Math.max(0, targetYear - newYr);
+  document.getElementById('boostOut_' + id).textContent =
+    sip > 0 ? `Projected completion: ${newYr} (${savedYrs > 0 ? savedYrs + ' yr(s) earlier' : 'on schedule'})` : 'Add SIP to project completion';
+}
+document.querySelectorAll('[id^="boost_"]').forEach(el => el.dispatchEvent(new Event('input')));
+</script>
+{% endblock %}

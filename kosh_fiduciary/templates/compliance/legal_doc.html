@@ -1,0 +1,17 @@
+{% extends 'base/public_base.html' %}
+
+{% block title %}{{ doc_title }} — {{ FIRM.short_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:880px;">
+    <div class="eyebrow">Statutory Policy</div>
+    <h1 class="page-title">{{ doc_title }}</h1>
+    <div class="card" style="margin-top:24px; line-height:1.8; color:var(--ink-secondary);">
+      <p><strong>Entity:</strong> {{ FIRM.name }} (SEBI IA Reg. No.: <span class="mono">{{ FIRM.sebi_reg_no }}</span>, BASL ID: <span class="mono">{{ FIRM.basl_id }}</span>).</p>
+      <p>All client personal, KYC, PAN, and financial data collected through this platform is encrypted in transit and at rest, used exclusively for SEBI-mandated Risk Profiling, Suitability Assessment, and Investment Advisory delivery, and is never sold or shared with third-party product distributors.</p>
+      <p>For any queries regarding this policy, contact our Compliance Officer <strong>{{ FIRM.compliance_officer }}</strong> at <span class="mono">{{ FIRM.compliance_email }}</span>.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

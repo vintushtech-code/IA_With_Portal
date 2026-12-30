@@ -1,0 +1,112 @@
+{% extends 'base/portal_base.html' %}
+{% load inr_filters %}
+
+{% block portal_heading %}Family Wealth Overview{% endblock %}
+
+{% block portal_content %}
+<div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px; align-items:center;">
+  <span class="mono" style="font-size:12px; color:var(--ink-muted);">FAMILY VIEW:</span>
+  <a href="{% url 'portal:dashboard' %}" class="btn btn-sm {% if not selected_member %}btn-primary{% else %}btn-outline{% endif %}">Consolidated Family</a>
+  {% for fm in family %}
+    <a href="?member={{ fm.id }}" class="btn btn-sm {% if selected_member == fm.id|stringformat:'s' %}btn-primary{% else %}btn-outline{% endif %}">{{ fm.name }} ({{ fm.get_relation_display }})</a>
+  {% endfor %}
+</div>
+
+<div class="grid-4" style="margin-bottom:28px;">
+  <div class="kpi-card">
+    <div class="kpi-label">Current Portfolio Value</div>
+    <div class="kpi-val">&#8377;{{ total_current|inr }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Total Invested</div>
+    <div class="kpi-val">&#8377;{{ total_invested|inr }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Unrealized Gain</div>
+    <div class="kpi-val" style="color:var(--status-pos);">+&#8377;{{ total_gain|inr }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Active Monthly SIP</div>
+    <div class="kpi-val">&#8377;{{ total_sip|inr }}</div>
+  </div>
+</div>
+
+{% if regular_count > 0 or pending_recs > 0 %}
+<div class="alert alert-info" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+  <div>
+    <strong>Action Required:</strong> You have <strong>{{ pending_recs }}</strong> pending advisory recommendation(s) and <strong>{{ regular_count }}</strong> Regular Plan holding(s) flagged for commission-free Direct switch.
+  </div>
+  <a href="{% url 'portal:recommendations' %}" class="btn btn-primary btn-sm">Review Audit Log</a>
+</div>
+{% endif %}
+
+<div class="grid-2" style="margin-bottom:28px;">
+  <div class="card">
+    <div class="eyebrow">Asset Allocation</div>
+    <h3 style="font-size:18px;">Current Portfolio Mix</h3>
+    <div style="display:grid; gap:10px; margin-top:14px;">
+      {% for k, v in alloc.items %}
+      <div style="display:flex; justify-content:space-between; padding:10px 12px; background:var(--bg-ivory); border:1px solid var(--border-hairline);">
+        <span><strong>{{ k }}</strong></span>
+        <span class="mono">&#8377;{{ v|inr }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow">SEBI Risk Profile &amp; IPS</div>
+    {% if risk %}
+      <h3 style="font-size:18px;">{{ risk.get_category_display }}</h3>
+      <p class="mono" style="font-size:13px; color:var(--ink-secondary);">
+        Score: {{ risk.score }}/100 &bull; Horizon: {{ risk.horizon_years }} Yrs<br>
+        IPS Target Band: {{ risk.equity_target_pct }}% Equity / {{ risk.debt_target_pct }}% Debt / {{ risk.gold_cash_target_pct }}% Gold
+      </p>
+      <a href="{% url 'portal:risk_profile' %}" class="btn btn-outline btn-sm">Re-assess Risk Profile</a>
+    {% else %}
+      <p>No Risk Profile on file. Complete your mandatory SEBI assessment.</p>
+      <a href="{% url 'portal:risk_profile' %}" class="btn btn-primary btn-sm">Complete Risk Profile</a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+    <h3 style="margin:0; font-size:18px;">Top Holdings &amp; Health Diagnostics</h3>
+    <a href="{% url 'portal:portfolio' %}" class="mono" style="font-size:12px; color:var(--accent-forest); white-space:nowrap;">Full Portfolio &rarr;</a>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Scheme / Security</th>
+          <th>Plan</th>
+          <th>Health</th>
+          <th>Current Value</th>
+          <th>XIRR</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for h in holdings %}
+        <tr>
+          <td><strong>{{ h.scheme_name }}</strong><br><span style="font-size:12px; color:var(--ink-muted);">{{ h.family_member.name|default:"Primary" }}</span></td>
+          <td>
+            {% if h.plan_type == 'regular' %}<span class="badge badge-neg">Regular (Leakage)</span>
+            {% elif h.plan_type == 'direct' %}<span class="badge badge-pos">Direct</span>
+            {% else %}<span class="badge badge-forest">SGB/Bond</span>{% endif %}
+          </td>
+          <td>
+            {% if h.health_status == 'in_form' %}<span class="badge badge-pos">In-Form</span>
+            {% elif h.health_status == 'on_track' %}<span class="badge badge-forest">On-Track</span>
+            {% elif h.health_status == 'off_track' %}<span class="badge badge-warn">Off-Track</span>
+            {% else %}<span class="badge badge-neg">Out-of-Form</span>{% endif %}
+          </td>
+          <td class="mono">&#8377;{{ h.current_value|inr }}</td>
+          <td class="mono">{{ h.xirr_percent }}%</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends 'base/public_base.html' %}
+{% load static %}
+
+{% block title %}Advisory Services — {{ FIRM.short_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container editorial-split">
+    <div>
+      <div class="eyebrow">Advisory Mandates</div>
+      <h1 class="page-title">Structured, goal-anchored advice—never ad-hoc tips.</h1>
+      <p class="lead">
+        Every client engagement begins with a SEBI-compliant Risk Profile and a written Investment Policy Statement (IPS) before a single rupee is deployed.
+      </p>
+      <div style="margin-top:24px;">
+        <a href="{% url 'core:fees' %}" class="btn btn-primary">View SEBI-Capped Fee Schedule</a>
+      </div>
+    </div>
+    <div class="photo-frame">
+      <img src="{% static 'img/services_desk.jpg' %}" alt="Printed quarterly portfolio report and brass pen on teak desk">
+      <div class="photo-caption">Written Investment Policy Statements &amp; Quarterly Diagnostics</div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-bordered" style="background:var(--bg-paper);">
+  <div class="container">
+    <div class="grid-2" style="margin-bottom:32px;">
+      <div class="card">
+        <div class="mono" style="font-size:11px; color:var(--accent-copper);">01 / CORE MANDATE &bull; 2–3 WEEKS</div>
+        <h3>Comprehensive Financial Planning</h3>
+        <p style="color:var(--ink-secondary); font-size:14px;">Cashflow mapping, emergency runway sizing, pure-term &amp; health insurance adequacy (HLV), debt payoff sequencing, and inflation-indexed goal roadmaps.</p>
+        <div class="mono" style="font-size:12px; color:var(--ink-muted); padding-top:10px; border-top:1px solid var(--border-hairline);">Deliverables: Written IPS, Cashflow Sheet, Insurance Audit</div>
+      </div>
+      <div class="card">
+        <div class="mono" style="font-size:11px; color:var(--accent-copper);">02 / PORTFOLIO CLEANUP &bull; ONGOING</div>
+        <h3>Regular-to-Direct Transition &amp; Overlap Audit</h3>
+        <p style="color:var(--ink-secondary); font-size:14px;">Tax-aware exit from underperforming regular plans using annual ₹1.25L LTCG exemptions, consolidating 20+ schemes into a high-conviction 5–7 fund core.</p>
+        <div class="mono" style="font-size:12px; color:var(--ink-muted); padding-top:10px; border-top:1px solid var(--border-hairline);">Deliverables: Overlap Matrix, Phased Switch Schedule</div>
+      </div>
+      <div class="card">
+        <div class="mono" style="font-size:11px; color:var(--accent-copper);">03 / RETIREMENT &bull; 3-BUCKET</div>
+        <h3>3-Bucket SWP &amp; Longevity Architecture</h3>
+        <p style="color:var(--ink-secondary); font-size:14px;">Sequence-of-returns protection combining Arbitrage, Short-Duration Debt, and Direct Equity sleeves calibrated to 7%–8% Indian lifestyle inflation.</p>
+        <div class="mono" style="font-size:12px; color:var(--ink-muted); padding-top:10px; border-top:1px solid var(--border-hairline);">Deliverables: 30-Year Cashflow Ladder, Monthly SWP Plan</div>
+      </div>
+      <div class="card">
+        <div class="mono" style="font-size:11px; color:var(--accent-copper);">04 / CROSS-BORDER &bull; RNOR WINDOW</div>
+        <h3>NRI &amp; Returning Indian Advisory</h3>
+        <p style="color:var(--ink-secondary); font-size:14px;">RNOR tax-window planning, NRE/NRO/FCNR structuring, PFIC-safe India allocations, and FEMA-compliant repatriation strategy.</p>
+        <div class="mono" style="font-size:12px; color:var(--ink-muted); padding-top:10px; border-top:1px solid var(--border-hairline);">Deliverables: RNOR Calendar, FEMA Account Consolidation</div>
+      </div>
+    </div>
+
+    <div class="photo-frame">
+      <img src="{% static 'img/services_nri_bridge.jpg' %}" alt="Mumbai Bandra-Worli Sea Link at dusk" loading="lazy" style="aspect-ratio:21/7;">
+      <div class="photo-caption">Cross-border NRI &amp; Mumbai-anchored Private Wealth Mandates</div>
+    </div>
+  </div>
+</section>
+{% endblock %}

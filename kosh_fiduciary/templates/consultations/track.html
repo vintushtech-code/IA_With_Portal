@@ -1,0 +1,29 @@
+{% extends 'base/public_base.html' %}
+
+{% block title %}Track Consultation — {{ FIRM.short_name }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width:640px;">
+    <div class="eyebrow">Booking Status</div>
+    <h1 class="page-title">Track Consultation Request</h1>
+    <form method="get" style="display:flex; gap:10px; margin-bottom:24px;">
+      <input type="text" name="ref" value="{{ query_ref }}" placeholder="Enter Reference Code (e.g. KFA-BK-8492)" required>
+      <button type="submit" class="btn btn-primary">Lookup</button>
+    </form>
+    {% if booking %}
+      <div class="card">
+        <span class="badge badge-pos">{{ booking.get_status_display }}</span>
+        <h3 style="margin-top:12px;">{{ booking.full_name }} ({{ booking.reference_code }})</h3>
+        <p class="mono" style="font-size:13px; color:var(--ink-secondary);">
+          Topic: {{ booking.get_topic_display }}<br>
+          Scheduled: {{ booking.preferred_date }} at {{ booking.preferred_slot }}<br>
+          City: {{ booking.city }}
+        </p>
+      </div>
+    {% elif query_ref %}
+      <div class="alert alert-error">No consultation found for reference <span class="mono">{{ query_ref }}</span>.</div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends 'base/portal_base.html' %}
+
+{% block portal_heading %}SEBI Risk Profiling &amp; Investment Policy Statement{% endblock %}
+
+{% block portal_content %}
+<div class="grid-2">
+  <div class="card">
+    <div class="eyebrow">Mandatory Suitability Assessment</div>
+    <h3 style="font-size:19px;">Update Your Risk Profile</h3>
+    <form method="post">
+      {% csrf_token %}
+      <div style="margin-bottom:14px;"><label>Primary Investment Horizon (Years)</label><input type="number" name="horizon" value="15" min="1" max="35" required></div>
+      <div style="margin-bottom:14px;">
+        <label>1. Reaction to a 20% Equity Drawdown</label>
+        <select name="q1">
+          <option value="5">Sell immediately to protect capital</option>
+          <option value="12">Wait anxiously without adding</option>
+          <option value="18" selected>Hold steady per IPS</option>
+          <option value="22">Rebalance &amp; deploy extra cash</option>
+        </select>
+      </div>
+      <div style="margin-bottom:14px;">
+        <label>2. Income &amp; Emergency Runway Stability</label>
+        <select name="q2">
+          <option value="8">Variable income, &lt;3 mo buffer</option>
+          <option value="15">Stable salary, 6 mo buffer</option>
+          <option value="20" selected>Dual income / 12+ mo liquid runway</option>
+        </select>
+      </div>
+      <div style="margin-bottom:14px;">
+        <label>3. Prior Market Experience</label>
+        <select name="q3">
+          <option value="8">FDs &amp; PPF only</option>
+          <option value="15" selected>3–7 years in Mutual Funds</option>
+          <option value="20">8+ years across market cycles</option>
+        </select>
+      </div>
+      <div style="margin-bottom:18px;">
+        <label>4. Primary Objective</label>
+        <select name="q4">
+          <option value="8">Capital preservation</option>
+          <option value="15">Balanced growth &amp; income</option>
+          <option value="20" selected>Long-term real wealth compounding</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Compute &amp; Save SEBI Risk Profile</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow">Assessment History</div>
+    <h3 style="font-size:19px;">Documented IPS Versions</h3>
+    {% for r in history %}
+    <div class="card-stone" style="margin-bottom:12px; padding:16px;">
+      <div style="display:flex; justify-content:space-between;">
+        <strong>{{ r.get_category_display }}</strong>
+        <span class="mono">{{ r.assessed_on }}</span>
+      </div>
+      <div class="mono" style="font-size:12px; color:var(--ink-secondary); margin-top:6px;">
+        Score: {{ r.score }}/100 &bull; Target: {{ r.equity_target_pct }}% Eq / {{ r.debt_target_pct }}% Debt / {{ r.gold_cash_target_pct }}% Gold
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends 'base/portal_base.html' %}
+
+{% block portal_heading %}MITC, Advisory Agreements &amp; Fee Invoices{% endblock %}
+
+{% block portal_content %}
+<div class="grid-2" style="margin-bottom:28px;">
+  <div class="card">
+    <div class="eyebrow">Mandatory MITC Acceptance</div>
+    <h3 style="font-size:19px;">Most Important Terms &amp; Conditions</h3>
+    <p style="font-size:14px; color:var(--ink-secondary);">Acknowledge the latest SEBI-mandated MITC (<span class="mono">MITC-2026.1</span>) governing fee caps, non-execution, and 21-day grievance redressal.</p>
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-primary btn-sm">Re-Acknowledge MITC &amp; Agreement</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow">Audit Trail</div>
+    <h3 style="font-size:19px;">Recorded Acknowledgements</h3>
+    {% for a in acks %}
+      <div class="mono" style="font-size:13px; padding:8px 0; border-bottom:1px solid var(--border-hairline);">
+        {{ a.version }} &mdash; {{ a.acknowledged_at|date:"d M Y, H:i" }} IST
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="card">
+  <h3 style="font-size:18px;">SEBI-Capped Advisory Fee Invoices</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Invoice #</th>
+          <th>Fee Model</th>
+          <th>Period</th>
+          <th>Base Fee</th>
+          <th>GST (18%)</th>
+          <th>Total</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for inv in invoices %}
+        <tr>
+          <td class="mono">{{ inv.invoice_number }}</td>
+          <td>{{ inv.get_fee_model_display }}</td>
+          <td>{{ inv.period_label }}</td>
+          <td class="mono">&#8377;{{ inv.base_fee }}</td>
+          <td class="mono">&#8377;{{ inv.gst_amount }}</td>
+          <td class="mono"><strong>&#8377;{{ inv.total_amount }}</strong></td>
+          <td><span class="badge badge-pos">{{ inv.get_status_display }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
