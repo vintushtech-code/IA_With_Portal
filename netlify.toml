@@ -1,0 +1,16 @@
+[build]
+  command = "pip install -r kosh_fiduciary/requirements.txt && python kosh_fiduciary/build_netlify.py"
+  publish = "netlify_dist"
+
+[build.environment]
+  PYTHON_VERSION = "3.12"
+
+[[redirects]]
+  from = "/accounts/demo-login/"
+  to = "/portal/dashboard/"
+  status = 302
+
+[[redirects]]
+  from = "/accounts/logout/"
+  to = "/"
+  status = 302

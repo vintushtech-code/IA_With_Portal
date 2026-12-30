@@ -51,3 +51,15 @@ python manage.py runserver
 ### Demo Credentials (Seeded)
 * **Client Portal (`/accounts/login/`):** `arjun.mehta` / `ClientDemo@2026` (or click **One-Click Demo Client Login**)
 * **Admin Console (`/kosh-governance-vault/`):** `admin` / `KoshAdmin@2026`
+
+---
+
+## One-Line Netlify Deployment
+
+`netlify.toml` and `kosh_fiduciary/build_netlify.py` export all public pages, all 18 client-side calculators, SEBI compliance pages, and a seeded demo Client Portal preview to `netlify_dist/`:
+
+```powershell
+python kosh_fiduciary/build_netlify.py; npx netlify-cli deploy --prod --dir=netlify_dist
+```
+
+*(Or connect this GitHub repo directly in Netlify—`netlify.toml` configures the build automatically. Note: static Netlify hosting serves the interactive calculators and seeded portal preview; dynamic POST persistence requires a Python/Postgres host such as Render or Railway.)*
